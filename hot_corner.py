@@ -153,9 +153,14 @@ class HotCornerListener:
         # 3. If app is already frontmost -> Hide it (Toggle behavior for utility apps)
         
         # Cleanup name if it's a path
-        clean_name = app_name
-        if app_name.endswith(".app"):
+        if app_name.endswith(".app") and "/" in app_name:
+             # It's a full path
+            shell_launch_cmd = f'open "{app_name}"'
             clean_name = os.path.basename(app_name).replace(".app", "")
+        else:
+             # It's likely just a name or "Name.app"
+            clean_name = app_name.replace(".app", "")
+            shell_launch_cmd = f'open -a "{clean_name}"'
             
         script = f'''
         tell application "System Events"
@@ -171,11 +176,13 @@ class HotCornerListener:
                 end if
             end tell
             
-            -- Fallback for some apps that don't respond to System Events frontmost triggers well
-            tell application "{clean_name}" to activate
+            -- Fallback
+            try
+                tell application "{clean_name}" to activate
+            end try
         else
-            -- Launch it
-            tell application "{clean_name}" to activate
+            -- Launch it using shell open command (Reliable Cold Start)
+            do shell script "{shell_launch_cmd}"
         end if
         '''
         

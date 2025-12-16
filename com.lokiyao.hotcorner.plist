@@ -7,7 +7,7 @@
     <key>ProgramArguments</key>
     <array>
         <string>/usr/bin/python3</string>
-        <string>/Users/lokiyao/.gemini/antigravity/scratch/hot_corner_tool/hot_corner.py</string>
+        <string>/Users/lokiyao/Workingshare/Coding/MacHotCorner/hot_corner.py</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
