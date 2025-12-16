@@ -1,6 +1,17 @@
-__pycache__
-*.pyc
-.DS_Store
-config.json
+# Build Artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs
 *.log
-*.err
+hot_corner.log
+
+# Lock files
+hot_corner.lock
+
+# Python
+__pycache__/
+*.pyc
+*.DS_Store

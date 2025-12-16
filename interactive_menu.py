@@ -49,19 +49,31 @@ def configure_corner(stdscr, corner_key, current_val):
     title = f"Configure {corner_key.replace('_', ' ').title()}"
     stdscr.addstr(1, w//2 - len(title)//2, title, curses.A_BOLD)
 
-    msg = "Enter App Name or Drag .app file here (Enter to clear):"
+    msg = "Enter App Name or Drag .app file here:"
     stdscr.addstr(3, 2, msg)
     
     current_display = f"Current: {current_val if current_val else 'None'}"
     stdscr.addstr(4, 2, current_display, curses.color_pair(3))
 
-    # Simple input
+    # Instructions
+    stdscr.addstr(6, 2, " Controls: ", curses.A_REVERSE)
+    stdscr.addstr(7, 4, "ENTER : Confirm & Save")
+    stdscr.addstr(8, 4, "q     : Quit / Back")
+    stdscr.addstr(9, 4, "CLEAR : Leave empty & Enter")
+
+    # Input line
+    stdscr.addstr(11, 2, "> ")
     curses.echo()
-    stdscr.addstr(6, 2, "> ")
-    input_bytes = stdscr.getstr(6, 4)
+    input_bytes = stdscr.getstr(11, 4)
     curses.noecho()
     
     input_str = input_bytes.decode('utf-8').strip()
+    
+    # Handle Back/Cancel
+    if input_str.lower() == 'q':
+        return current_val # Return existing value (cancel)
+    
+    # Handle Drag and Drop (which might add quotes and spaces)
     
     # Handle Drag and Drop (which might add quotes and spaces)
     # usually path /Applications/AppGrid.app/
