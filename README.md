@@ -22,7 +22,7 @@ Unlike the default macOS triggers that only sleep/lock/screen-saver, this tool l
 
 1.  **Clone the repo**
     ```bash
-    git clone https://github.com/your-username/MacHotCorner.git
+    git clone https://github.com/lokiyao/MacHotCorner.git
     cd MacHotCorner
     ```
 
